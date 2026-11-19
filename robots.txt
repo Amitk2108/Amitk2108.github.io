@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amitk2108.github.io/sitemap.xml
+Sitemap: https://amitk2108.github.io/tiviate/sitemap.xml
