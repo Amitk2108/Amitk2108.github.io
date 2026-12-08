@@ -1,0 +1,107 @@
+:root {
+  --bg-light: #f5f8fb;      --bg-dark: #071019;
+  --surface-light: #ffffff; --surface-dark: #0e1b26;
+  --text-light: #0d1b26;    --text-dark: #e6f1f6;
+  --muted-light: #4a5d6b;   --muted-dark: #9fb4c1;
+  --brand-light: #04617a;   --brand-dark: #5fd3ea;
+  --line-light: #dce5ec;    --line-dark: #1d2f3c;
+
+  --bg: var(--bg-light); --surface: var(--surface-light); --text: var(--text-light);
+  --muted: var(--muted-light); --brand: var(--brand-light); --line: var(--line-light);
+
+  /* Fallback for browsers without light-dark() */
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark); --surface: var(--surface-dark); --text: var(--text-dark);
+    --muted: var(--muted-dark); --brand: var(--brand-dark); --line: var(--line-dark);
+  }
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+  }
+
+  color-scheme: light dark;
+  accent-color: var(--brand);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+a { color: var(--brand); }
+a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+img { max-width: 100%; height: auto; }
+
+.bar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between;
+  padding: .75rem clamp(1rem, 4vw, 3rem);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; gap: .6rem; align-items: center; font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+.brand img { border-radius: 10px; }
+.bar nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.bar nav a { color: var(--muted); text-decoration: none; font-weight: 600; padding: .25rem 0; }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--text); }
+
+main { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+h1, h2, h3 { line-height: 1.2; }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); margin: 0 0 .5rem; }
+.sub { color: var(--muted); max-width: 46rem; margin: 0 0 2rem; font-size: 1.1rem; }
+
+/* Hero */
+.hero { display: grid; gap: 2rem; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); padding-block: clamp(2rem, 6vw, 5rem) 2rem; }
+.hero h1 { font-size: clamp(2.2rem, 1.4rem + 3.2vw, 4rem); margin: 0 0 1rem; }
+.hero p { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.5rem; }
+.hero .banner { border-radius: 24px; box-shadow: 0 20px 50px rgb(0 0 0 / .25); aspect-ratio: 1024 / 500; width: 100%; }
+.pills { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 1.75rem; list-style: none; }
+.pills li { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .3rem .85rem; font-weight: 600; font-size: .95rem; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: .6rem 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.button.primary { background: var(--brand); color: var(--bg); }
+.button.ghost { border: 2px solid var(--line); color: var(--text); }
+.soon { color: var(--muted); font-size: .95rem; margin-top: .75rem; }
+
+/* Cards */
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.4rem; }
+.card h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.card p { margin: 0; color: var(--muted); }
+
+/* Feature lists */
+.lists { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.lists h3 { margin: 0 0 .5rem; color: var(--brand); }
+.lists ul { margin: 0; padding-left: 1.2rem; }
+.lists li { margin-bottom: .3rem; }
+
+/* Screenshots */
+.shots { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; }
+.shots figure { margin: 0; flex: 0 0 min(15rem, 70%); scroll-snap-align: start; }
+.shots img { border-radius: 22px; border: 1px solid var(--line); aspect-ratio: 9 / 18; object-fit: cover; width: 100%; }
+.shots figcaption { color: var(--muted); font-size: .95rem; text-align: center; margin-top: .4rem; }
+
+/* Steps */
+.steps { counter-reset: step; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); padding: 0; list-style: none; }
+.steps li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.4rem; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--brand); color: var(--bg); font-weight: 800; margin-bottom: .6rem; }
+.steps strong { display: block; margin-bottom: .25rem; }
+
+/* FAQ */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.25rem; margin-bottom: .75rem; }
+summary { cursor: pointer; font-weight: 700; }
+details p { color: var(--muted); margin: .6rem 0 0; }
+
+/* Privacy policy and other text pages */
+.doc { max-width: 46rem; padding-block: 2rem 3rem; }
+.doc h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem); }
+.doc h2 { font-size: 1.35rem; margin-top: 2rem; }
+.doc .lead { font-size: 1.1rem; color: var(--muted); }
+.doc li { margin-bottom: .45rem; }
+
+.foot { border-top: 1px solid var(--line); text-align: center; color: var(--muted); padding: 2rem 1rem; }
