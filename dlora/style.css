@@ -92,6 +92,17 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); margin: 0 0 .5rem; }
 .steps li::before { content: counter(step); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--brand); color: var(--bg); font-weight: 800; margin-bottom: .6rem; }
 .steps strong { display: block; margin-bottom: .25rem; }
 
+/* Comparison */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 36rem; }
+th, td { text-align: left; padding: .7rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { color: var(--brand); }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th { font-weight: 600; }
+td:nth-child(2) { font-weight: 700; }
+.note { color: var(--muted); font-size: .9rem; margin-top: .75rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* FAQ */
 details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.25rem; margin-bottom: .75rem; }
 summary { cursor: pointer; font-weight: 700; }
